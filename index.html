@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year Gift</title>
+    <style>
+        /* --- IMPORTS & FONTS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap');
+
+        /* --- CORE STYLES --- */
+        :root {
+            --primary: #ff4d4d;
+            --gold: #ffd700;
+            --dark: #1a1a1a;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: radial-gradient(circle at center, #2b102b 0%, #000000 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        /* --- BACKGROUND ANIMATION (STARS) --- */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0); }
+        }
+
+        /* --- SCENES --- */
+        .scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.9);
+            display: none !important; /* Fully remove from flow */
+        }
+
+        /* --- SCENE 1: INPUT BOX --- */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 90%;
+            width: 350px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--gold);
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff4d4d, #c70039);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 77, 77, 0.6);
+        }
+
+        /* --- SCENE 2: GIFT BOX ANIMATION --- */
+        .gift-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+        }
+
+        .box {
+            position: absolute;
+            bottom: 0;
+            width: 150px;
+            height: 120px;
+            background: linear-gradient(to bottom right, #D32F2F, #B71C1C);
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+
+        .box-tape {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: var(--gold);
+            border-left: 2px solid rgba(255,255,255,0.2);
+            border-right: 2px solid rgba(0,0,0,0.1);
+        }
+
+        .box-lid {
+            position: absolute;
+            top: 10px;
+            left: -10px;
+            width: 170px;
+            height: 40px;
+            background: #E53935;
+            border-radius: 5px;
+            z-index: 2;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            transition: transform 0.5s ease-in;
+        }
+
+        .lid-tape {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: var(--gold);
+        }
+
+        .bow {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 30px;
+        }
+        .bow::before, .bow::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 8px solid var(--gold);
+            border-radius: 50%;
+            top: 0;
+        }
+        .bow::before { left: -25px; transform: rotate(-15deg); }
+        .bow::after { right: -25px; transform: rotate(15deg); }
+
+        /* Animation States */
+        .shaking {
+            animation: shake 2s ease-in-out forwards;
+        }
+        
+        .open .box-lid {
+            animation: flyOpen 1s forwards;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        @keyframes flyOpen {
+            0% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-100px) rotate(-20deg); opacity: 1; }
+            100% { transform: translateY(-400px) rotate(-60deg); opacity: 0; }
+        }
+
+        /* --- SCENE 3: FINAL MESSAGE --- */
+        .message-box {
+            background: rgba(255,255,255,0.95);
+            color: #333;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            transform: scale(0);
+            box-shadow: 0 0 50px var(--gold);
+        }
+
+        .reveal-anim {
+            animation: popUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            animation-delay: 0.8s; /* Wait for lid to fly */
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .msg-title {
+            font-family: 'Dancing Script', cursive;
+            color: #d32f2f;
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        .msg-body {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+        
+        .highlight {
+            color: #d32f2f;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Confetti Canvas */
+        #confetti {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99;
+            pointer-events: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="star-container"></div>
+    <canvas id="confetti"></canvas>
+
+    <div id="scene-input" class="scene">
+        <div class="card">
+            <h1>Happy New Year</h1>
+            <p>A surprise awaits you...</p>
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Enter your beautiful name" autocomplete="off">
+            </div>
+            <button class="btn" onclick="goToGift()">See your gift</button>
+        </div>
+    </div>
+
+    <div id="scene-gift" class="scene hidden">
+        <h2 style="color:var(--gold); margin-bottom: 50px;">Creating magic for you...</h2>
+        <div class="gift-container" id="gift-box">
+            <div class="box-lid">
+                <div class="lid-tape"></div>
+                <div class="bow"></div>
+            </div>
+            <div class="box">
+                <div class="box-tape"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="scene-message" class="scene hidden">
+        <div class="message-box" id="final-card">
+            <h2 class="msg-title">Happy 2026!</h2>
+            <p class="msg-body" id="msg-content">Loading...</p>
+            <small>✨ Best wishes for you ✨</small>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA & CONFIG ---
+        const messages = [
+            "Welcome to a fresh start, <span class='highlight'>[NAME]</span>! The universe has big plans for you this year. May your days be painted in gold and your nights filled with peace. Remember, <span class='highlight'>[NAME]</span>, you are capable of achieving anything you set your mind to.",
+            "Happy New Year, <span class='highlight'>[NAME]</span>! 🌟 As you step into this new chapter, I wish you courage to chase your dreams. Let the world see the amazing person that is <span class='highlight'>[NAME]</span>. Shine bright!",
+            "Cheers to you, <span class='highlight'>[NAME]</span>! 🥂 May this year bring you 365 new opportunities, 52 weeks of joy, and 12 months of success. You’ve got this, <span class='highlight'>[NAME]</span>—make it legendary!",
+            "To the wonderful <span class='highlight'>[NAME]</span>, happy new year! May your pockets be heavy with success and your heart light with happiness. <span class='highlight'>[NAME]</span>, this is your year to conquer the world.",
+            "Hey <span class='highlight'>[NAME]</span>, get ready for an adventure! This year promises to be a beautiful journey. Keep smiling that beautiful smile, <span class='highlight'>[NAME]</span>, because happiness looks good on you.",
+            "Sending a box full of love to <span class='highlight'>[NAME]</span>! 🎁 May this New Year be sweeter than honey and brighter than the sun. Believe in your magic, <span class='highlight'>[NAME]</span>, and miracles will happen.",
+            "New Year, New Beginnings for <span class='highlight'>[NAME]</span>! Leave the past behind and embrace the future with open arms. The world is watching, <span class='highlight'>[NAME]</span>, show them what you are made of!"
+        ];
+
+        // --- STAR BACKGROUND GENERATOR ---
+        const starContainer = document.getElementById('star-container');
+        for(let i=0; i<100; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.setProperty('--duration', (Math.random() * 2 + 1) + 's');
+            starContainer.appendChild(star);
+        }
+
+        // --- MAIN LOGIC ---
+        let userName = "";
+
+        function goToGift() {
+            const input = document.getElementById('username');
+            userName = input.value.trim();
+
+            if (!userName) {
+                alert("Please enter your name first!");
+                return;
+            }
+
+            // Capitalize first letter
+            userName = userName.charAt(0).toUpperCase() + userName.slice(1);
+
+            // Transition Scenes
+            document.getElementById('scene-input').classList.add('hidden');
+            const giftScene = document.getElementById('scene-gift');
+            giftScene.classList.remove('hidden');
+            giftScene.style.display = 'flex'; // Ensure flex layout
+
+            // Trigger Box Animation sequence
+            const box = document.getElementById('gift-box');
+            
+            // 1. Wait a moment
+            setTimeout(() => {
+                // 2. Shake
+                box.classList.add('shaking');
+                
+                setTimeout(() => {
+                    // 3. Open
+                    box.classList.add('open');
+                    fireConfetti();
+                    
+                    setTimeout(() => {
+                        // 4. Show Message
+                        showFinalMessage();
+                    }, 800);
+                }, 2000); // Shake duration
+            }, 500);
+        }
+
+        function showFinalMessage() {
+            const msgScene = document.getElementById('scene-message');
+            document.getElementById('scene-gift').classList.add('hidden');
+            msgScene.classList.remove('hidden');
+            msgScene.style.display = 'flex';
+
+            // Select random message
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            let rawMsg = messages[randomIndex];
+
+            // Inject Name (Global replacement)
+            const personalizedMsg = rawMsg.replace(/\[NAME\]/g, userName);
+
+            document.getElementById('msg-content').innerHTML = personalizedMsg;
+            document.getElementById('final-card').classList.add('reveal-anim');
+        }
+
+        // --- CONFETTI EFFECT (Simple Canvas) ---
+        function fireConfetti() {
+            const canvas = document.getElementById("confetti");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ffd700', '#ff4d4d', '#ffffff', '#00ff00', '#00ccff'];
+
+            function Particle() {
+                this.x = canvas.width / 2; // Start from center (box location roughly)
+                this.y = canvas.height / 2;
+                this.vx = (Math.random() - 0.5) * 20;
+                this.vy = (Math.random() - 0.5) * 20 - 5; // Upward bias
+                this.gravity = 0.5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.size = Math.random() * 10 + 5;
+            }
+
+            Particle.prototype.update = function() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += this.gravity;
+                this.size *= 0.96; // Shrink
+            }
+
+            Particle.prototype.draw = function() {
+                ctx.fillStyle = this.color;
+                ctx.fillRect(this.x, this.y, this.size, this.size);
+            }
+
+            for (let i = 0; i < 150; i++) {
+                particles.push(new Particle());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                }
+                if (particles[0].size > 0.5) {
+                    requestAnimationFrame(animate);
+                }
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
